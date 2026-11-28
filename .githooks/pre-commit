@@ -1,0 +1,14 @@
+#!/bin/sh
+
+staged_files=$(git diff --cached --name-only)
+
+if git grep --cached -q "@wip" -- '*.feature'; then
+  echo "ERROR: @wip tag found in a feature file:" >&2
+  git grep --cached -n "@wip" -- '*.feature' >&2
+  exit 1
+fi
+
+if echo "$staged_files" | grep -qE '(^|/)\.env$'; then
+  echo "ERROR: .env file is staged. Never commit secrets." >&2
+  exit 1
+fi
