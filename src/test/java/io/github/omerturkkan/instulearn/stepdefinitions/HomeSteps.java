@@ -21,4 +21,11 @@ public class HomeSteps {
                 .as("The user should be on the home page")
                 .isTrue();
     }
+
+    @Then("the home body heading should be {string}")
+    public void theHomeBodyHeadingShouldBe(String expectedHeading) {
+        assertThat(homePage.getHeroHeadingText())
+                .as("Hero heading text on the home page")
+                .isEqualTo(expectedHeading);
+    }
 }
