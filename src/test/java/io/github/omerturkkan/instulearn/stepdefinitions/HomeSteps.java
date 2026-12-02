@@ -2,6 +2,7 @@ package io.github.omerturkkan.instulearn.stepdefinitions;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import io.github.omerturkkan.instulearn.pages.HomePage;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -27,5 +28,10 @@ public class HomeSteps {
         assertThat(homePage.getHeroHeadingText())
                 .as("Hero heading text on the home page")
                 .isEqualTo(expectedHeading);
+    }
+
+    @When("the user searches for {string} in the home body section")
+    public void theUserSearchesForInTheHomeBodySection(String keyword) {
+        homePage.searchInHero(keyword);
     }
 }
