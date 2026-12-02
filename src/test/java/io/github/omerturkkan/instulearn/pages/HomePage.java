@@ -8,6 +8,8 @@ import org.openqa.selenium.By;
 public class HomePage extends BasePage {
 
     private static final By HERO_HEADING = By.cssSelector("section.slider-hero-section2 h1");
+    private static final By HERO_SEARCH_INPUT = By.cssSelector(".slider-search input[name='search']");
+    private static final By HERO_SEARCH_BUTTON = By.cssSelector(".slider-search button[type='submit']");
 
     public void open() {
         String homePageUrl = ConfigReader.get("base.url");
@@ -21,5 +23,10 @@ public class HomePage extends BasePage {
 
     public String getHeroHeadingText() {
         return WaitHelper.waitForVisibility(HERO_HEADING).getText();
+    }
+
+    public void searchInHero(String keyword) {
+        type(HERO_SEARCH_INPUT, keyword);
+        click(HERO_SEARCH_BUTTON);
     }
 }
